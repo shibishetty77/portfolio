@@ -1,0 +1,300 @@
+/* ===================
+   THEME VARIABLES
+   =================== */
+:root {
+    /* Light mode colors */
+    --bg-color: #f5f5f5;
+    --text-color: #111;
+    --accent-color: #6a0dad;
+    --nav-bg: #ffffff;
+    --card-bg: #ffffff;
+    --btn-bg: #6a0dad;
+    --btn-text: #ffffff;
+}
+
+/* Dark mode overrides */
+#theme-toggle:checked ~ .site {
+    --bg-color: #1e1e2f;
+    --text-color: #f0f0f0;
+    --accent-color: #bb86fc;
+    --nav-bg: #2b2b40;
+    --card-bg: #2b2b40;
+    --btn-bg: #bb86fc;
+    --btn-text: #1e1e2f;
+}
+
+/* ===================
+   GLOBAL STYLES
+   =================== */
+body, .site {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* ===================
+   NAVBAR
+   =================== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--nav-bg);
+    padding: 10px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: background-color 0.5s ease;
+}
+
+/* Logo animation */
+.logo span {
+    display: inline-block;
+    opacity: 0;
+    animation: logoFade 8s infinite;
+    animation-delay: calc(var(--i) * 0.3s);
+}
+
+/* Keyframes for logo animation */
+@keyframes logoFade {
+    /* Start: fade in letters */
+    0% { opacity: 0; transform: translateY(-10px); }
+    10% { opacity: 1; transform: translateY(0); }
+    
+    /* Stay visible (full logo) */
+    50% { opacity: 1; transform: translateY(0); }
+    
+    /* Fade out letters */
+    80% { opacity: 0; transform: translateY(-10px); }
+    100% { opacity: 0; }
+}
+
+@keyframes restartLogo {
+    0%, 90% { }
+    100% { }
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.nav-links a {
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-color);
+}
+
+/* ===================
+   HERO
+   =================== */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--btn-bg);
+    color: var(--btn-text);
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+    color: #fff;
+}
+
+/* ===================
+   ABOUT SECTION
+   =================== */
+.about {
+    background-color: var(--bg-color);
+    padding: 60px 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    line-height: 1.8;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+}
+
+.about h2 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.about p {
+    margin-bottom: 20px;
+}
+
+/* ===================
+   PROJECTS
+   =================== */
+.projects-section {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 60px 20px;
+    transition: background-color 0.5s ease;
+}
+
+.projects-container {
+    display: flex;
+    gap: 20px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+}
+
+.project-card {
+    flex: 0 0 300px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    padding: 20px;
+    border-radius: 10px;
+    scroll-snap-align: start;
+    transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+/* ===================
+   CONTACT + FOOTER
+   =================== */
+.contact {
+    padding: 60px 20px;
+    line-height: 1.6;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: var(--nav-bg);
+    transition: background-color 0.5s ease;
+}
+
+/* ===================
+   MOON TOGGLE
+   =================== */
+.eclipse-moon {
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    cursor: pointer;
+    z-index: 1000;
+}
+
+.eclipse-moon .moon {
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, #f5f3ce 60%, #131201 100%);
+    border-radius: 50%;
+    box-shadow: 0 0 15px rgba(255, 255, 200, 0.6);
+    position: relative;
+    overflow: hidden;
+}
+
+.eclipse-moon .shadow {
+    position: absolute;
+    top: 0;
+    left: -20px;
+    width: 50px;
+    height: 50px;
+    background: var(--bg-color);
+    border-radius: 50%;
+    transition: transform 0.5s ease, background-color 0.5s ease;
+}
+
+/* Dark mode moon shadow */
+#theme-toggle:checked ~ .eclipse-moon .shadow {
+    transform: translateX(20px);
+}
+.snake-section {
+    height: 150px;
+    background: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.snake {
+    display: flex;
+    position: relative;
+    animation: moveForward 10s linear infinite;
+}
+
+.snake span {
+    width: 12px;
+    height: 12px;
+    background: var(--accent-color);
+    border-radius: 50%;
+    margin: 0 2px;
+    box-shadow: 0 0 6px var(--accent-color), 0 0 12px var(--accent-color);
+    animation: waveMotion 1s ease-in-out infinite;
+}
+
+@keyframes moveForward {
+    0%   { transform: translateX(200%); }
+    100% { transform: translateX(-250%); }
+}
+
+@keyframes waveMotion {
+    0%, 100% { transform: translateY(0); }
+    25%      { transform: translateY(-6px); }
+    75%      { transform: translateY(6px); }
+}
+
+/* Apply wave delay for 45 segments */
+.snake span:nth-child(1) { animation-delay: 0s; }
+.snake span:nth-child(2) { animation-delay: 0.05s; }
+.snake span:nth-child(3) { animation-delay: 0.1s; }
+.snake span:nth-child(4) { animation-delay: 0.15s; }
+.snake span:nth-child(5) { animation-delay: 0.2s; }
+.snake span:nth-child(6) { animation-delay: 0.25s; }
+.snake span:nth-child(7) { animation-delay: 0.3s; }
+.snake span:nth-child(8) { animation-delay: 0.35s; }
+.snake span:nth-child(9) { animation-delay: 0.4s; }
+.snake span:nth-child(10){ animation-delay: 0.45s; }
+.snake span:nth-child(11){ animation-delay: 0.5s; }
+.snake span:nth-child(12){ animation-delay: 0.55s; }
+.snake span:nth-child(13){ animation-delay: 0.6s; }
+.snake span:nth-child(14){ animation-delay: 0.65s; }
+.snake span:nth-child(15){ animation-delay: 0.7s; }
+.snake span:nth-child(16){ animation-delay: 0.75s; }
+.snake span:nth-child(17){ animation-delay: 0.8s; }
+.snake span:nth-child(18){ animation-delay: 0.85s; }
+.snake span:nth-child(19){ animation-delay: 0.9s; }
+.snake span:nth-child(20){ animation-delay: 0.95s; }
+.snake span:nth-child(21){ animation-delay: 1s; }
+.snake span:nth-child(22){ animation-delay: 1.05s; }
+.snake span:nth-child(23){ animation-delay: 1.1s; }
+.snake span:nth-child(24){ animation-delay: 1.15s; }
+.snake span:nth-child(25){ animation-delay: 1.2s; }
+.snake span:nth-child(26){ animation-delay: 1.25s; }
+.snake span:nth-child(27){ animation-delay: 1.3s; }
+.snake span:nth-child(28){ animation-delay: 1.35s; }
+.snake span:nth-child(29){ animation-delay: 1.4s; }
+.snake span:nth-child(30){ animation-delay: 1.45s; }
+.snake span:nth-child(31){ animation-delay: 1.5s; }
+.snake span:nth-child(32){ animation-delay: 1.55s; }
+.snake span:nth-child(33){ animation-delay: 1.6s; }
+.snake span:nth-child(34){ animation-delay: 1.65s; }
+.snake span:nth-child(35){ animation-delay: 1.7s; }
+.snake span:nth-child(36){ animation-delay: 1.75s; }
+.snake span:nth-child(37){ animation-delay: 1.8s; }
+.snake span:nth-child(38){ animation-delay: 1.85s; }
+.snake span:nth-child(39){ animation-delay: 1.9s; }
+.snake span:nth-child(40){ animation-delay: 1.95s; }
+.snake span:nth-child(41){ animation-delay: 2s; }
+.snake span:nth-child(42){ animation-delay: 2.05s; }
+.snake span:nth-child(43){ animation-delay: 2.1s; }
+.snake span:nth-child(44){ animation-delay: 2.15s; }
+.snake span:nth-child(45){ animation-delay: 2.2s; }
